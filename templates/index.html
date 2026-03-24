@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ restaurante.nombre }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<header class="header">
+    <div class="header-content">
+        <img src="{{ url_for('static', filename=restaurante.logo) }}" class="logo">
+        <div>
+            <h1>{{ restaurante.nombre }}</h1>
+            <p>{{ restaurante.eslogan }}</p>
+        </div>
+    </div>
+</header>
+
+<section>
+    <h2>Menú del día</h2>
+
+    <div class="menu">
+        {% for plato in menu %}
+        <div class="card">
+            <img src="{{ url_for('static', filename=plato.imagen) }}">
+            <h3>{{ plato.nombre_plato }}</h3>
+            <p>{{ plato.descripcion }}</p>
+            <p><strong>{{ plato.categoria }}</strong></p>
+            <p>Bs. {{ plato.precio }}</p>
+            <p>{{ plato.disponible }}</p>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+</body>
+</html>
